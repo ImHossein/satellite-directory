@@ -1,64 +1,3268 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ORBITAL — Satellite Directory</title>
+
+<title>Satellite Explorer Iran</title>
+
 <style>
-*{box-sizing:border-box} :root{--bg:#070b12;--p:#0d1420;--p2:#111b29;--l:#1d2d42;--b:#168cff;--w:#f4f8fc;--m:#7f91a6;--g:#32d583;--r:#ff6174}
-body{margin:0;background:var(--bg);color:var(--w);font:14px Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
-.header{position:sticky;top:0;z-index:5;background:#070b12ee;border-bottom:1px solid var(--l)}
-.nav{max-width:1250px;height:68px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:28px}.logo{font-size:21px;font-weight:800;letter-spacing:2px}.logo span{color:var(--b)}
-.nav a{color:var(--m);text-decoration:none}.navlinks{display:flex;gap:20px;font-size:13px}.status{margin-left:auto;color:var(--m);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:6px}
-.hero,.wrap{max-width:1250px;margin:auto;padding-left:20px;padding-right:20px}.hero{padding-top:65px;padding-bottom:32px}.eyebrow{color:#65b7ff;font-size:11px;letter-spacing:2.5px;font-weight:bold}.hero h1{font-size:clamp(36px,6vw,68px);line-height:.98;margin:13px 0;letter-spacing:-2px}.hero h1 span{color:var(--b)}.hero p{max-width:680px;color:var(--m);line-height:1.8}
-.search{max-width:760px;margin-top:25px;background:var(--p);border:1px solid var(--l);padding:7px;border-radius:9px;display:flex}.search input{flex:1;background:none;border:0;outline:0;color:#fff;padding:12px}.search button{border:0;border-radius:6px;background:var(--b);color:#fff;padding:0 20px;font-weight:bold}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 22px}.stat,.panel,.sat{background:var(--p);border:1px solid var(--l);border-radius:9px}.stat{padding:16px}.stat b{display:block;font-size:24px}.stat small{color:var(--m)}
-.grid{display:grid;grid-template-columns:270px 1fr;gap:14px;align-items:start}.panel{overflow:hidden}.panelhead{padding:14px 15px;border-bottom:1px solid var(--l);display:flex;justify-content:space-between}.panelhead small{color:var(--m)}
-.positions{max-height:600px;overflow:auto}.pos{padding:10px 14px;border-bottom:1px solid #142131;color:#b9c6d4;display:flex;justify-content:space-between}.pos:hover{background:#101a28;color:#fff}.pos.active{background:#0b2340;border-left:3px solid var(--b);padding-left:11px}.deg{font-family:monospace}.count{color:var(--m);font-size:11px}
-.selected{padding:18px}.selected h2{margin:6px 0;font-size:26px}.muted{color:var(--m)}
-.satlist{display:grid;gap:10px;margin-top:12px}.sat{overflow:hidden}.satmain{padding:16px;display:flex;justify-content:space-between;gap:15px}.satname{font-size:18px;font-weight:bold}.satmeta{color:var(--m);font-size:12px;margin-top:6px}.open{background:none;color:#d9ebff;border:1px solid #29415c;border-radius:6px;padding:8px 11px}.open:hover{border-color:var(--b)}
-.detail{display:none;border-top:1px solid var(--l);padding:14px}.detail.show{display:block}.tags,.beams{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}.tag,.beam{background:#101c2b;border:1px solid #20364d;color:#a9c9e7;padding:5px 8px;border-radius:5px;font-size:11px}.beam{font-size:12px;cursor:pointer}.beam.active{background:var(--b);color:#fff;border-color:var(--b)}
-.tablewrap{overflow:auto;border:1px solid var(--l);border-radius:6px}table{width:100%;border-collapse:collapse;min-width:780px}th{background:#111d2c;color:#9fb1c5;text-align:left;font-size:11px;padding:9px}td{padding:9px;border-top:1px solid #172538;font-size:12px}tr:hover td{background:#0e1926}.fta{color:var(--g)}.enc{color:var(--r)}
-.empty{text-align:center;padding:45px;color:var(--m)}footer{text-align:center;color:#607287;border-top:1px solid var(--l);margin-top:50px;padding:25px;font-size:11px}
-@media(max-width:800px){.navlinks{display:none}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.positions{max-height:230px}}
+
+:root{
+    --bg:#070b12;
+    --bg2:#0b111c;
+    --card:#101927;
+    --card2:#142033;
+    --line:#26364e;
+    --text:#f4f7fb;
+    --muted:#8d9bb0;
+    --blue:#4387ff;
+    --blue2:#2866d4;
+    --green:#29d391;
+    --yellow:#ffc45d;
+    --red:#ff6173;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:
+        radial-gradient(
+            circle at 80% 0%,
+            rgba(67,135,255,.15),
+            transparent 32%
+        ),
+        var(--bg);
+
+    color:var(--text);
+
+    font-family:
+        Tahoma,
+        Arial,
+        sans-serif;
+}
+
+button,
+input,
+select{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    padding:34px 18px 22px;
+
+    border-bottom:
+        1px solid var(--line);
+}
+
+.header-inner{
+    width:min(1450px,calc(100% - 10px));
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+}
+
+.brand{
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+}
+
+.brand-icon{
+    width:58px;
+    height:58px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4387ff,
+            #735bff
+        );
+
+    font-size:29px;
+
+    box-shadow:
+        0 15px 45px
+        rgba(67,135,255,.22);
+}
+
+.brand h1{
+    margin:0;
+
+    font-size:22px;
+}
+
+.brand p{
+    margin:5px 0 0;
+
+    color:var(--muted);
+
+    font-size:10px;
+}
+
+.source-badge{
+    padding:9px 13px;
+
+    border:
+        1px solid
+        #304664;
+
+    background:#101c2d;
+
+    border-radius:9px;
+
+    color:#a9b9d0;
+
+    font-size:9px;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.container{
+    width:min(1450px,calc(100% - 28px));
+
+    margin:20px auto 50px;
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls{
+    display:grid;
+
+    grid-template-columns:
+        minmax(250px,1fr)
+        160px
+        160px
+        160px;
+
+    gap:9px;
+}
+
+.search{
+    position:relative;
+}
+
+.search input{
+    width:100%;
+
+    height:48px;
+
+    padding:
+        0 43px
+        0 14px;
+
+    border:
+        1px solid
+        var(--line);
+
+    background:var(--card);
+
+    color:white;
+
+    border-radius:11px;
+
+    outline:none;
+
+    font-size:11px;
+}
+
+.search input:focus{
+    border-color:var(--blue);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(67,135,255,.1);
+}
+
+.search-icon{
+    position:absolute;
+
+    right:15px;
+
+    top:14px;
+
+    color:var(--muted);
+}
+
+select{
+    height:48px;
+
+    padding:0 12px;
+
+    border:
+        1px solid
+        var(--line);
+
+    background:var(--card);
+
+    color:white;
+
+    border-radius:11px;
+
+    outline:none;
+
+    font-size:10px;
+}
+
+
+/* =========================
+   QUICK FILTERS
+========================= */
+
+.quick{
+    display:flex;
+
+    gap:7px;
+
+    overflow-x:auto;
+
+    padding:10px 0 2px;
+}
+
+.quick button{
+    flex:none;
+
+    padding:8px 12px;
+
+    border:
+        1px solid
+        var(--line);
+
+    background:var(--card);
+
+    color:#a5b2c5;
+
+    border-radius:8px;
+
+    font-size:9px;
+}
+
+.quick button.active{
+    background:var(--blue);
+
+    border-color:var(--blue);
+
+    color:white;
+}
+
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+    display:grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:9px;
+
+    margin:18px 0;
+}
+
+.stat{
+    padding:14px;
+
+    border:
+        1px solid
+        var(--line);
+
+    background:var(--card);
+
+    border-radius:13px;
+}
+
+.stat strong{
+    display:block;
+
+    font-size:20px;
+}
+
+.stat span{
+    display:block;
+
+    margin-top:4px;
+
+    color:var(--muted);
+
+    font-size:9px;
+}
+
+
+/* =========================
+   LAYOUT
+========================= */
+
+.layout{
+    display:grid;
+
+    grid-template-columns:
+        350px
+        1fr;
+
+    gap:12px;
+
+    min-height:650px;
+}
+
+
+/* =========================
+   SATELLITE LIST
+========================= */
+
+.sidebar{
+    background:var(--card);
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    min-height:650px;
+}
+
+.sidebar-title{
+    padding:15px;
+
+    border-bottom:
+        1px solid
+        var(--line);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.sidebar-title strong{
+    font-size:13px;
+}
+
+.sidebar-title span{
+    color:var(--muted);
+
+    font-size:9px;
+}
+
+.sat-list{
+    max-height:595px;
+
+    overflow:auto;
+}
+
+.sat-item{
+    padding:13px 14px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.045);
+
+    transition:.15s;
+
+    cursor:pointer;
+}
+
+.sat-item:hover{
+    background:#142237;
+}
+
+.sat-item.active{
+    background:
+        linear-gradient(
+            90deg,
+            rgba(67,135,255,.16),
+            transparent
+        );
+
+    border-right:
+        3px solid
+        var(--blue);
+}
+
+.sat-top{
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:8px;
+}
+
+.sat-name{
+    font-size:11px;
+
+    font-weight:bold;
+}
+
+.orbit{
+    direction:ltr;
+
+    color:#91baff;
+
+    font-size:9px;
+}
+
+.sat-sub{
+    color:var(--muted);
+
+    font-size:8px;
+
+    margin-top:5px;
+}
+
+.sat-meta{
+    display:flex;
+
+    gap:5px;
+
+    margin-top:8px;
+
+    flex-wrap:wrap;
+}
+
+.tag{
+    padding:4px 6px;
+
+    background:#1a2940;
+
+    border-radius:5px;
+
+    color:#9fb0c8;
+
+    font-size:7px;
+}
+
+.tag.green{
+    color:#55e2ae;
+
+    background:
+        rgba(41,211,145,.09);
+}
+
+
+/* =========================
+   DETAILS
+========================= */
+
+.details{
+    background:var(--card);
+
+    border:
+        1px solid
+        var(--line);
+
+    border-radius:15px;
+
+    overflow:hidden;
+}
+
+.details-header{
+    padding:20px;
+
+    border-bottom:
+        1px solid
+        var(--line);
+}
+
+.details-name{
+    font-size:21px;
+
+    font-weight:bold;
+}
+
+.details-en{
+    color:var(--muted);
+
+    font-size:9px;
+
+    direction:ltr;
+
+    text-align:right;
+
+    margin-top:5px;
+}
+
+.details-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:7px;
+
+    margin-top:17px;
+}
+
+.detail-box{
+    padding:10px;
+
+    background:#142136;
+
+    border:
+        1px solid
+        #263952;
+
+    border-radius:9px;
+}
+
+.detail-box small{
+    display:block;
+
+    color:var(--muted);
+
+    font-size:7px;
+
+    margin-bottom:5px;
+}
+
+.detail-box strong{
+    font-size:10px;
+}
+
+
+/* =========================
+   BEAMS
+========================= */
+
+.beams{
+    display:flex;
+
+    gap:7px;
+
+    overflow-x:auto;
+
+    padding:13px 20px 0;
+}
+
+.beam-button{
+    flex:none;
+
+    padding:9px 13px;
+
+    background:#152238;
+
+    color:#a9b9ce;
+
+    border:
+        1px solid
+        #2a3c57;
+
+    border-radius:8px;
+
+    font-size:9px;
+}
+
+.beam-button.active{
+    color:white;
+
+    background:
+        rgba(67,135,255,.16);
+
+    border-color:
+        var(--blue);
+}
+
+
+/* =========================
+   TP TOOLBAR
+========================= */
+
+.tp-toolbar{
+    padding:15px 20px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+}
+
+.tp-title{
+    font-size:13px;
+
+    font-weight:bold;
+}
+
+.tp-count{
+    color:var(--muted);
+
+    font-size:9px;
+}
+
+.tp-actions{
+    display:flex;
+
+    gap:6px;
+
+    flex-wrap:wrap;
+}
+
+.tp-actions button{
+    padding:7px 9px;
+
+    border:
+        1px solid
+        var(--line);
+
+    background:#16243a;
+
+    color:#aebdd0;
+
+    border-radius:7px;
+
+    font-size:8px;
+}
+
+.tp-actions button.active{
+    color:white;
+
+    background:var(--blue);
+
+    border-color:var(--blue);
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrap{
+    overflow:auto;
+
+    max-height:475px;
+
+    border-top:
+        1px solid
+        var(--line);
+}
+
+table{
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:900px;
+}
+
+thead{
+    position:sticky;
+
+    top:0;
+
+    z-index:5;
+
+    background:#142137;
+}
+
+th{
+    color:#9cadc4;
+
+    font-size:8px;
+
+    font-weight:normal;
+
+    padding:10px 9px;
+
+    text-align:right;
+
+    border-bottom:
+        1px solid
+        var(--line);
+
+    white-space:nowrap;
+}
+
+td{
+    padding:10px 9px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.045);
+
+    font-size:9px;
+
+    white-space:nowrap;
+}
+
+tbody tr{
+    transition:.12s;
+}
+
+tbody tr:hover{
+    background:#132238;
+}
+
+.freq{
+    direction:ltr;
+
+    font-weight:bold;
+
+    color:#75a8ff;
+}
+
+.pol{
+    display:inline-flex;
+
+    width:22px;
+    height:22px;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:6px;
+
+    font-size:9px;
+
+    background:#1d2c44;
+}
+
+.pol.H{
+    color:#ff8c9a;
+}
+
+.pol.V{
+    color:#72d8ff;
+}
+
+.pol.L,
+.pol.R{
+    color:#d59aff;
+}
+
+.mod{
+    color:#b4c3d7;
+}
+
+.fta{
+    color:#48dca6;
+
+    font-size:8px;
+}
+
+.crypt{
+    color:#ff8491;
+
+    font-size:8px;
+}
+
+.channels{
+    max-width:260px;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    color:#cbd5e3;
+}
+
+
+/* =========================
+   EMPTY
+========================= */
+
+.empty{
+    padding:60px;
+
+    text-align:center;
+
+    color:var(--muted);
+
+    display:none;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    margin-top:30px;
+
+    padding:20px 0;
+
+    color:#66758d;
+
+    font-size:8px;
+
+    text-align:center;
+
+    border-top:
+        1px solid
+        var(--line);
+
+    line-height:2;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:1050px){
+
+    .controls{
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .layout{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        min-height:300px;
+    }
+
+    .sat-list{
+        max-height:320px;
+    }
+
+    .details-grid{
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+}
+
+@media(max-width:650px){
+
+    .header-inner{
+        align-items:flex-start;
+
+        flex-direction:column;
+    }
+
+    .source-badge{
+        display:none;
+    }
+
+    .controls{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .details-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .details-name{
+        font-size:18px;
+    }
+}
+
 </style>
 </head>
+
+
 <body>
-<header class="header"><nav class="nav"><div class="logo">ORBIT<span>AL</span></div><div class="navlinks"><a href="#directory">Directory</a><a href="#about">About</a></div><div class="status"><span class="dot"></span>DIRECTORY ONLINE</div></nav></header>
-<section class="hero"><div class="eyebrow">SATELLITE INTELLIGENCE / 2026</div><h1>Explore the <span>orbit.</span><br>Find the signal.</h1><p>A compact satellite directory for orbital positions, spacecraft and transponder information.</p><div class="search"><input id="q" placeholder="Search satellite, position, frequency, channel..."><button>SEARCH</button></div></section>
-<div class="wrap" id="directory">
-<div class="stats"><div class="stat"><b id="ns">0</b><small>Satellite records</small></div><div class="stat"><b id="np">0</b><small>Orbital positions</small></div><div class="stat"><b id="nt">0</b><small>Transponders</small></div><div class="stat"><b>Ku / C</b><small>Main reception bands</small></div></div>
-<div class="grid"><aside class="panel"><div class="panelhead"><strong>ORBITAL POSITIONS</strong><small>W → E</small></div><div id="positions" class="positions"></div></aside>
-<main><div class="panel selected"><div class="eyebrow">SELECTED ORBIT</div><h2 id="title">52°E</h2><div id="meta" class="muted"></div></div><div id="list" class="satlist"></div></main></div></div>
-<footer id="about">ORBITAL — Satellite Directory · Front-end demo</footer>
+
+
+<header class="header">
+
+<div class="header-inner">
+
+<div class="brand">
+
+<div class="brand-icon">
+🛰️
+</div>
+
+<div>
+
+<h1>
+Satellite Explorer
+</h1>
+
+<p>
+Satellite • Transponder • Frequency Database
+</p>
+
+</div>
+
+</div>
+
+<div class="source-badge">
+SATBEAMS DATABASE
+</div>
+
+</div>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- CONTROLS -->
+
+<section class="controls">
+
+<div class="search">
+
+<span class="search-icon">
+⌕
+</span>
+
+<input
+id="search"
+type="search"
+placeholder="جستجوی ماهواره، فرکانس، کانال، Beam..."
+>
+
+</div>
+
+
+<select id="positionFilter">
+
+<option value="all">
+همه موقعیت‌های مداری
+</option>
+
+</select>
+
+
+<select id="bandFilter">
+
+<option value="all">
+همه باندها
+</option>
+
+<option value="C">
+C Band
+</option>
+
+<option value="Ku">
+Ku Band
+</option>
+
+<option value="Ka">
+Ka Band
+</option>
+
+<option value="S">
+S Band
+</option>
+
+<option value="X">
+X Band
+</option>
+
+<option value="L">
+L Band
+</option>
+
+</select>
+
+
+<select id="statusFilter">
+
+<option value="active">
+Active
+</option>
+
+<option value="all">
+همه وضعیت‌ها
+</option>
+
+<option value="retired">
+Retired
+</option>
+
+<option value="planned">
+Planned
+</option>
+
+</select>
+
+</section>
+
+
+<!-- QUICK FILTERS -->
+
+<div class="quick">
+
+<button
+class="active"
+data-filter="all">
+همه
+</button>
+
+<button
+data-filter="iran">
+🇮🇷 مناسب بررسی ایران
+</button>
+
+<button
+data-filter="ku">
+Ku
+</button>
+
+<button
+data-filter="c">
+C
+</button>
+
+<button
+data-filter="fta">
+FTA
+</button>
+
+</div>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+<div class="stat">
+
+<strong id="statSat">
+0
+</strong>
+
+<span>
+ماهواره
+</span>
+
+</div>
+
+
+<div class="stat">
+
+<strong id="statTP">
+0
+</strong>
+
+<span>
+TP
+</span>
+
+</div>
+
+
+<div class="stat">
+
+<strong id="statChannel">
+0
+</strong>
+
+<span>
+Channel
+</span>
+
+</div>
+
+
+<div class="stat">
+
+<strong id="statKu">
+0
+</strong>
+
+<span>
+Ku
+</span>
+
+</div>
+
+
+<div class="stat">
+
+<strong id="statC">
+0
+</strong>
+
+<span>
+C
+</span>
+
+</div>
+
+</section>
+
+
+<!-- MAIN -->
+
+<section class="layout">
+
+
+<!-- SATELLITE SIDEBAR -->
+
+<aside class="sidebar">
+
+<div class="sidebar-title">
+
+<strong>
+🛰️ ماهواره‌ها
+</strong>
+
+<span id="satCount">
+0
+</span>
+
+</div>
+
+<div
+id="satList"
+class="sat-list">
+</div>
+
+</aside>
+
+
+<!-- DETAILS -->
+
+<section class="details">
+
+
+<div class="details-header">
+
+<div
+id="detailsName"
+class="details-name">
+انتخاب ماهواره
+</div>
+
+<div
+id="detailsEn"
+class="details-en">
+Select a satellite
+</div>
+
+
+<div
+id="detailsGrid"
+class="details-grid">
+</div>
+
+</div>
+
+
+<div
+id="beamButtons"
+class="beams">
+</div>
+
+
+<div class="tp-toolbar">
+
+<div>
+
+<div
+id="tpTitle"
+class="tp-title">
+Transponders
+</div>
+
+<div
+id="tpCount"
+class="tp-count">
+0
+</div>
+
+</div>
+
+
+<div class="tp-actions">
+
+<button
+class="active"
+data-tp-filter="all">
+همه
+</button>
+
+<button
+data-tp-filter="fta">
+FTA
+</button>
+
+<button
+data-tp-filter="encrypted">
+Encrypted
+</button>
+
+<button
+data-tp-filter="H">
+H
+</button>
+
+<button
+data-tp-filter="V">
+V
+</button>
+
+</div>
+
+</div>
+
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+#
+</th>
+
+<th>
+Frequency
+</th>
+
+<th>
+Pol
+</th>
+
+<th>
+SR
+</th>
+
+<th>
+FEC
+</th>
+
+<th>
+Modulation
+</th>
+
+<th>
+System
+</th>
+
+<th>
+Beam
+</th>
+
+<th>
+Channels
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+
+<tbody
+id="tpTable">
+</tbody>
+
+</table>
+
+
+<div
+id="empty"
+class="empty">
+فرکانس یا کانالی پیدا نشد.
+</div>
+
+</div>
+
+
+</section>
+
+</section>
+
+
+<footer class="footer">
+
+Satellite Explorer — Satellite / TP / Channel database UI
+
+<br>
+
+منبع داده‌های نمونه و ساختار اطلاعات:
+SatBeams
+
+<br>
+
+اطلاعات فرکانسی ماهواره‌ها ممکن است تغییر کند و برای اسکن نهایی،
+TP فعلی رسیور یا منبع زنده بررسی شود.
+
+</footer>
+
+
+</main>
+
+
 <script>
-const data=[
-["TurkmenAlem 52E",52,"Turkmenistan","40617",[["East","Ku",[[10762,"V",27500,"2/3","QPSK","DVB-S","FTA",""],[10845,"H",30000,"3/4","8PSK","DVB-S2","FTA",""],[10887,"V",27500,"2/3","QPSK","DVB-S","FTA",""]]],["West","Ku",[[11221,"V",27490,"3/4","QPSK","DVB-S","FTA",""],[11420,"V",27490,"3/4","QPSK","DVB-S","FTA",""],[11881,"V",27490,"3/4","QPSK","DVB-S","FTA",""],[12595,"V",27490,"3/4","QPSK","DVB-S","FTA",""]]]]],
-["Al Yah 1",52.5,"Yah Satellite","37393",[["MENA","Ku",[[11666,"H",10500,"1/2","8PSK","DVB-S2","FTA",""],[11727,"V",27500,"—","8PSK","DVB-S2","FTA",""],[12092,"H",32000,"—","8PSK","DVB-S2","FTA",""]]]],
-["Express-AM6",53,"RSCC","40069",[["Ku Fixed","Ku",[[10713,"V",14180,"3/4","QPSK","DVB-S2","FTA","Perviy kanal / Match! / NTV"],[10717,"H",22895,"3/4","8PSK","DVB-S2","FTA",""],[10841,"V",15284,"3/4","QPSK","DVB-S2","FTA",""],[10933,"V",7000,"1/2","QPSK","DVB-S","FTA","Comedy Radio"],[11456,"H",3462,"3/4","QPSK","DVB-S2","FTA","NTV Mir TV"],[12594,"V",27500,"2/3","QPSK","DVB-S","FTA","Rudaw TV / Rojhelat TV"]]]]],
-["Türksat 42E",42,"Türksat","",[["West","Ku",[[11096,"H",30000,"5/6","8PSK","DVB-S2","FTA",""],[11853,"H",25000,"2/3","8PSK","DVB-S2","FTA",""]]]]],
-["BADR 26E",26,"Arabsat","",[["Middle East","Ku",[[11919,"H",27500,"3/4","8PSK","DVB-S2","FTA",""],[12092,"V",27500,"5/6","8PSK","DVB-S2","FTA",""]]]]],
-["Eutelsat 7E",7,"Eutelsat","",[["Middle East","Ku",[[10762,"H",30000,"2/3","8PSK","DVB-S2","FTA",""],[11262,"H",30000,"2/3","8PSK","DVB-S2","FTA",""]]]]],
-["Hot Bird 13E",13,"Eutelsat","",[["Europe","Ku",[[10775,"H",27500,"2/3","8PSK","DVB-S2","FTA",""],[10971,"H",29700,"2/3","8PSK","DVB-S2","FTA",""],[11034,"V",27500,"3/4","8PSK","DVB-S2","Encrypted",""]]]]],
-["Astra 19.2E",19.2,"SES","",[["Europe","Ku",[[10744,"H",22000,"5/6","QPSK","DVB-S","FTA",""],[10788,"V",22000,"5/6","QPSK","DVB-S","FTA",""]]]]],
-["AMOS 4W",-4,"Spacecom","",[["Europe / Middle East","Ku",[[11140,"H",30000,"3/4","8PSK","DVB-S2","FTA",""],[11175,"H",30000,"3/4","8PSK","DVB-S2","Encrypted",""]]]]],
-["Intelsat 901 27.5W",-27.5,"Intelsat","",[["Europe","Ku",[[11096,"H",30000,"3/4","8PSK","DVB-S2","FTA",""]]]]],
-["Hispasat 30W",-30,"Hispasat","",[["Europe","Ku",[[10890,"H",27500,"3/4","8PSK","DVB-S2","FTA",""],[11010,"V",30000,"3/4","8PSK","DVB-S2","FTA",""]]]]]
-];
-let selected=52,open=-1,bi=0;
-const deg=x=>x<0?Math.abs(x)+"°W":x+"°E", positions=[...new Set(data.map(x=>x[1]))].sort((a,b)=>a-b);
-document.getElementById("ns").textContent=data.length;document.getElementById("np").textContent=positions.length;document.getElementById("nt").textContent=data.reduce((n,s)=>n+s[4].reduce((m,b)=>m+b[2].length,0),0);
-function render(){
-let q=document.getElementById("q").value.toLowerCase();
-document.getElementById("positions").innerHTML=positions.map(p=>`<div class="pos ${p===selected?"active":""}" data-p="${p}"><span class="deg">${deg(p)}</span><span class="count">${data.filter(s=>s[1]===p).length}</span></div>`).join("");
-document.querySelectorAll(".pos").forEach(x=>x.onclick=()=>{selected=+x.dataset.p;open=-1;render()});
-let list=data.filter(s=>s[1]===selected&&(!q||(s[0]+" "+s[2]+" "+s[1]+" "+s[3]+" "+JSON.stringify(s[4])).toLowerCase().includes(q)));
-document.getElementById("title").textContent=deg(selected);document.getElementById("meta").textContent=list.length+" satellite record"+(list.length!==1?"s":"")+" at this position";
-document.getElementById("list").innerHTML=list.length?list.map((s,i)=>`<article class="sat"><div class="satmain"><div><div class="satname">${s[0]}</div><div class="satmeta">${s[2]} ${s[3]?"• NORAD "+s[3]:""}</div></div><button class="open" data-i="${data.indexOf(s)}">${open===data.indexOf(s)?"CLOSE":"VIEW DATA"}</button></div><div id="d${data.indexOf(s)}" class="detail ${open===data.indexOf(s)?"show":""}"></div></article>`).join(""):`<div class="panel empty">No matching satellites.</div>`;
-document.querySelectorAll(".open").forEach(b=>b.onclick=()=>{open=+b.dataset.i;bi=0;render()});if(open>=0)detail(data[open]);
+
+/* =========================================================
+   SATELLITE DATABASE
+
+   ساختار:
+
+   satellite
+      └── beams
+            └── transponders
+                  └── channels
+
+   Footprint عمداً در این نسخه وجود ندارد.
+========================================================= */
+
+
+const SATELLITES = [
+
+/* =========================================================
+   52E
+========================================================= */
+
+{
+    id:"turkmenalem",
+
+    name:"TurkmenAlem",
+    aliases:[
+        "TurkmenÄlem 520E",
+        "Turkmenspace 1",
+        "Turkmensat-1",
+        "MonacoSat"
+    ],
+
+    position:52,
+    direction:"E",
+
+    status:"active",
+
+    norad:"40617",
+    cospar:"2015-021B",
+
+    operator:"Turkmenistan National Space Agency",
+
+    bands:["Ku"],
+
+    iran:true,
+
+    source:
+        "https://www.satbeams.com/channels?norad=40617",
+
+    beams:[
+
+        {
+            name:"East",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:10762,
+                    p:"V",
+                    sr:27500,
+                    fec:"2/3",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[
+                        "Avang TV",
+                        "Mellig TV"
+                    ]
+                },
+
+                {
+                    f:10762,
+                    p:"H",
+                    sr:30000,
+                    fec:"3/4",
+                    mod:"QPSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "Nahad e Azadi TV",
+                        "Persiana Teen",
+                        "Derakhte Zendegi"
+                    ]
+                },
+
+                {
+                    f:10845,
+                    p:"H",
+                    sr:30000,
+                    fec:"3/4",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:10887,
+                    p:"V",
+                    sr:27500,
+                    fec:"2/3",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[]
+                }
+
+            ]
+        },
+
+        {
+            name:"West",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:11221,
+                    p:"V",
+                    sr:27490,
+                    fec:"3/4",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:11420,
+                    p:"V",
+                    sr:27490,
+                    fec:"3/4",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:11881,
+                    p:"V",
+                    sr:27490,
+                    fec:"3/4",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:12595,
+                    p:"V",
+                    sr:27490,
+                    fec:"3/4",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[]
+                }
+
+            ]
+        }
+
+    ]
+},
+
+
+/* =========================================================
+   52.5E YAH
+========================================================= */
+
+{
+    id:"alyah1",
+
+    name:"Al Yah 1",
+    aliases:[
+        "Yahlive",
+        "Yahsat Y1A",
+        "Yahsat 1A"
+    ],
+
+    position:52.5,
+    direction:"E",
+
+    status:"active",
+
+    norad:"37393",
+    cospar:"2012-016A",
+
+    operator:"Yah Satellite Communications",
+
+    bands:["Ku"],
+
+    iran:true,
+
+    source:
+        "https://www.satbeams.com/channels?norad=37393",
+
+    beams:[
+
+        {
+            name:"MENA",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:11666,
+                    p:"H",
+                    sr:10500,
+                    fec:"1/2",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "Watan HD",
+                        "Jhumar TV",
+                        "Rah-e-Farda"
+                    ]
+                },
+
+                {
+                    f:11727,
+                    p:"V",
+                    sr:27500,
+                    fec:"None",
+                    mod:"DVB-S2D",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "DATA"
+                    ]
+                },
+
+                {
+                    f:12092,
+                    p:"H",
+                    sr:32000,
+                    fec:"None",
+                    mod:"DVB-S2D",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                }
+
+            ]
+        },
+
+
+        {
+            name:"East",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:11747,
+                    p:"H",
+                    sr:27500,
+                    fec:"5/6",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "Saudi TV"
+                    ]
+                },
+
+                {
+                    f:11785,
+                    p:"H",
+                    sr:27500,
+                    fec:"5/6",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"BISS",
+                    channels:[
+                        "Varzish Sport HD",
+                        "Football HD"
+                    ]
+                }
+
+            ]
+        }
+
+    ]
+},
+
+
+/* =========================================================
+   53E EXPRESS AM6
+========================================================= */
+
+{
+    id:"expressam6",
+
+    name:"Express AM6",
+
+    aliases:[
+        "Ekspress AM6",
+        "EAM6",
+        "Eutelsat 53A",
+        "E53A"
+    ],
+
+    position:53,
+    direction:"E",
+
+    status:"active",
+
+    norad:"40069",
+    cospar:"2014-059A",
+
+    operator:"RSCC",
+
+    bands:[
+        "C",
+        "Ku",
+        "Ka",
+        "L"
+    ],
+
+    iran:true,
+
+    source:
+        "https://www.satbeams.com/channels?position=53",
+
+    beams:[
+
+        {
+            name:"Ku Fixed 1",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:10713,
+                    p:"V",
+                    sr:14180,
+                    fec:"3/4",
+                    mod:"T2MI",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "Perviy kanal",
+                        "GTRK Tavrida",
+                        "Match!",
+                        "NTV",
+                        "5 Kanal",
+                        "Rossiya K",
+                        "Rossiya 24 Tavrida",
+                        "Karusel",
+                        "Vesti FM",
+                        "Radio Mayak",
+                        "Radio Rossii Krym"
+                    ]
+                },
+
+                {
+                    f:10717,
+                    p:"H",
+                    sr:22895,
+                    fec:"3/4",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:10783,
+                    p:"H",
+                    sr:10000,
+                    fec:"None",
+                    mod:"DVB-S2D",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "DATA"
+                    ]
+                },
+
+                {
+                    f:10841,
+                    p:"V",
+                    sr:15284,
+                    fec:"3/4",
+                    mod:"T2MI",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "Perviy kanal",
+                        "Match!",
+                        "NTV",
+                        "Muz TV"
+                    ]
+                },
+
+                {
+                    f:10933,
+                    p:"V",
+                    sr:7000,
+                    fec:"1/2",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[
+                        "Comedy Radio"
+                    ]
+                },
+
+                {
+                    f:10969,
+                    p:"H",
+                    sr:1650,
+                    fec:"3/4",
+                    mod:"DVB-S2",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "DATA"
+                    ]
+                },
+
+                {
+                    f:10974,
+                    p:"H",
+                    sr:4850,
+                    fec:"3/4",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[
+                        "Gubernyia TV"
+                    ]
+                },
+
+                {
+                    f:10992,
+                    p:"H",
+                    sr:3500,
+                    fec:"3/4",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[
+                        "Telekanal 78"
+                    ]
+                },
+
+                {
+                    f:10996,
+                    p:"H",
+                    sr:4540,
+                    fec:"None",
+                    mod:"DVB-S2D",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "DATA"
+                    ]
+                },
+
+                {
+                    f:11006,
+                    p:"H",
+                    sr:1000,
+                    fec:"7/8",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[]
+                }
+
+            ]
+        },
+
+
+        {
+            name:"Ku Fixed 2",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:10975,
+                    p:"V",
+                    sr:4000,
+                    fec:"None",
+                    mod:"ACM",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "DATA"
+                    ]
+                },
+
+                {
+                    f:11027,
+                    p:"V",
+                    sr:1500,
+                    fec:"None",
+                    mod:"DVB-S2D",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "DATA"
+                    ]
+                },
+
+                {
+                    f:11365,
+                    p:"V",
+                    sr:6400,
+                    fec:"None",
+                    mod:"DVB-S2D",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "DATA"
+                    ]
+                },
+
+                {
+                    f:11456,
+                    p:"H",
+                    sr:3462,
+                    fec:"3/4",
+                    mod:"QPSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "NTV Mir TV",
+                        "Radio Sputnik",
+                        "Radio Sputnik Krym"
+                    ]
+                },
+
+                {
+                    f:11630,
+                    p:"V",
+                    sr:3000,
+                    fec:"None",
+                    mod:"DVB-S2D",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "DATA"
+                    ]
+                },
+
+                {
+                    f:12594,
+                    p:"V",
+                    sr:27500,
+                    fec:"2/3",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[
+                        "Rudaw TV",
+                        "Rojhelat TV",
+                        "Alternative Shorai TV"
+                    ]
+                },
+
+                {
+                    f:12671,
+                    p:"V",
+                    sr:7250,
+                    fec:"None",
+                    mod:"DVB-S2D",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "DATA"
+                    ]
+                },
+
+                {
+                    f:12679,
+                    p:"V",
+                    sr:1666,
+                    fec:"5/6",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "Rojava TV"
+                    ]
+                },
+
+                {
+                    f:12683,
+                    p:"V",
+                    sr:1100,
+                    fec:"5/6",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "Allahdhah TV"
+                    ]
+                }
+
+            ]
+        },
+
+
+        {
+            name:"Ku Steerable 1",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:11542,
+                    p:"H",
+                    sr:15500,
+                    fec:"2/3",
+                    mod:"QPSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[
+                        "RTA Afghanistan",
+                        "RTA News"
+                    ]
+                }
+
+            ]
+        }
+
+    ]
+},
+
+
+/* =========================================================
+   TURKSAT 42E
+========================================================= */
+
+{
+    id:"turksat4a",
+
+    name:"Türksat 4A",
+    aliases:[
+        "Turksat 4A"
+    ],
+
+    position:42,
+    direction:"E",
+
+    status:"active",
+
+    norad:"39772",
+
+    operator:"Türksat",
+
+    bands:["Ku"],
+
+    iran:true,
+
+    source:
+        "https://www.satbeams.com/channels?position=42",
+
+    beams:[
+
+        {
+            name:"West",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:11096,
+                    p:"H",
+                    sr:30000,
+                    fec:"5/6",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:11853,
+                    p:"H",
+                    sr:25000,
+                    fec:"2/3",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                }
+
+            ]
+        }
+
+    ]
+},
+
+
+/* =========================================================
+   BADR 26E
+========================================================= */
+
+{
+    id:"badr",
+
+    name:"BADR",
+    aliases:[
+        "Arabsat Badr"
+    ],
+
+    position:26,
+    direction:"E",
+
+    status:"active",
+
+    operator:"Arabsat",
+
+    bands:["Ku"],
+
+    iran:true,
+
+    source:
+        "https://www.satbeams.com/channels?position=26",
+
+    beams:[
+
+        {
+            name:"Middle East",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:11919,
+                    p:"H",
+                    sr:27500,
+                    fec:"3/4",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:12092,
+                    p:"V",
+                    sr:27500,
+                    fec:"5/6",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                }
+
+            ]
+        }
+
+    ]
+},
+
+
+/* =========================================================
+   HOTBIRD 13E
+========================================================= */
+
+{
+    id:"hotbird",
+
+    name:"Hot Bird 13",
+    aliases:[
+        "Hotbird 13F",
+        "Hotbird 13G"
+    ],
+
+    position:13,
+    direction:"E",
+
+    status:"active",
+
+    operator:"Eutelsat",
+
+    bands:["Ku"],
+
+    iran:false,
+
+    source:
+        "https://www.satbeams.com/channels?position=13",
+
+    beams:[
+
+        {
+            name:"Europe",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:10775,
+                    p:"H",
+                    sr:27500,
+                    fec:"2/3",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:10971,
+                    p:"H",
+                    sr:29700,
+                    fec:"2/3",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:11034,
+                    p:"V",
+                    sr:27500,
+                    fec:"3/4",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"Encrypted",
+                    channels:[]
+                }
+
+            ]
+        }
+
+    ]
+},
+
+
+/* =========================================================
+   EUTELSAT 7
+========================================================= */
+
+{
+    id:"eutelsat7",
+
+    name:"Eutelsat 7B / 7C",
+    aliases:[
+        "E7B",
+        "E7C"
+    ],
+
+    position:7,
+    direction:"E",
+
+    status:"active",
+
+    operator:"Eutelsat",
+
+    bands:["Ku","Ka"],
+
+    iran:true,
+
+    source:
+        "https://www.satbeams.com/channels?position=7",
+
+    beams:[
+
+        {
+            name:"Middle East",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:10762,
+                    p:"H",
+                    sr:30000,
+                    fec:"2/3",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:11262,
+                    p:"H",
+                    sr:30000,
+                    fec:"2/3",
+                    mod:"8PSK",
+                    system:"DVB-S2",
+                    encryption:"FTA",
+                    channels:[]
+                }
+
+            ]
+        }
+
+    ]
+},
+
+
+/* =========================================================
+   ASTRA 19.2E
+========================================================= */
+
+{
+    id:"astra19",
+
+    name:"Astra 1",
+    aliases:[
+        "Astra 1P",
+        "Astra 1KR",
+        "Astra 1M"
+    ],
+
+    position:19.2,
+    direction:"E",
+
+    status:"active",
+
+    operator:"SES",
+
+    bands:["Ku"],
+
+    iran:false,
+
+    source:
+        "https://www.satbeams.com/channels?position=19.2",
+
+    beams:[
+
+        {
+            name:"Europe",
+            band:"Ku",
+
+            transponders:[
+
+                {
+                    f:10744,
+                    p:"H",
+                    sr:22000,
+                    fec:"5/6",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[]
+                },
+
+                {
+                    f:10788,
+                    p:"V",
+                    sr:22000,
+                    fec:"5/6",
+                    mod:"QPSK",
+                    system:"DVB-S",
+                    encryption:"FTA",
+                    channels:[]
+                }
+
+            ]
+        }
+
+    ]
 }
-function detail(s){let d=document.getElementById("d"+open),b=s[4][bi];if(!d)return;d.innerHTML=`<div class="tags"><span class="tag">${deg(s[1])}</span><span class="tag">${s[2]}</span><span class="tag">KU BAND</span>${s[3]?`<span class="tag">NORAD ${s[3]}</span>`:""}</div><div class="beams">${s[4].map((x,i)=>`<button class="beam ${i===bi?"active":""}" data-b="${i}">${x[0]} · ${x[1]}</button>`).join("")}</div><div class="tablewrap"><table><tr><th>#</th><th>FREQUENCY</th><th>POL</th><th>SR</th><th>FEC</th><th>MOD</th><th>SYSTEM</th><th>ACCESS</th><th>CHANNEL / NOTE</th></tr>${b[2].map((x,i)=>`<tr><td>${i+1}</td><td>${x[0]} MHz</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td><td class="${x[6]==="FTA"?"fta":"enc"}">${x[6]}</td><td>${x[7]||"—"}</td></tr>`).join("")}</table></div>`;d.querySelectorAll(".beam").forEach(x=>x.onclick=()=>{bi=+x.dataset.b;render()})}
-document.getElementById("q").oninput=render;render();
+
+];
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let selectedSatellite=null;
+
+let selectedBeam=null;
+
+let activeQuickFilter="all";
+
+let activeTPFilter="all";
+
+
+/* =========================================================
+   DOM
+========================================================= */
+
+const satList=
+document.getElementById("satList");
+
+const search=
+document.getElementById("search");
+
+const positionFilter=
+document.getElementById("positionFilter");
+
+const bandFilter=
+document.getElementById("bandFilter");
+
+const statusFilter=
+document.getElementById("statusFilter");
+
+const tpTable=
+document.getElementById("tpTable");
+
+const empty=
+document.getElementById("empty");
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function allTPs(){
+
+    return SATELLITES.flatMap(
+        sat => sat.beams.flatMap(
+            beam => beam.transponders.map(
+                tp => ({
+                    ...tp,
+                    satellite:sat,
+                    beam
+                })
+            )
+        )
+    );
+}
+
+
+function getChannelsCount(){
+
+    return allTPs().reduce(
+        (sum,tp)=>
+            sum+tp.channels.length,
+        0
+    );
+}
+
+
+function getBandCount(band){
+
+    return SATELLITES.filter(
+        s=>s.bands.includes(band)
+    ).length;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+function renderStats(){
+
+    document.getElementById("statSat")
+        .textContent=
+        SATELLITES.length;
+
+    document.getElementById("statTP")
+        .textContent=
+        allTPs().length;
+
+    document.getElementById("statChannel")
+        .textContent=
+        getChannelsCount();
+
+    document.getElementById("statKu")
+        .textContent=
+        getBandCount("Ku");
+
+    document.getElementById("statC")
+        .textContent=
+        getBandCount("C");
+
+}
+
+
+/* =========================================================
+   POSITION FILTER
+========================================================= */
+
+function buildPositionFilter(){
+
+    const positions=
+        [...new Set(
+            SATELLITES.map(
+                s=>s.position
+            )
+        )]
+        .sort((a,b)=>a-b);
+
+    positions.forEach(
+        p=>{
+
+            const option=
+                document.createElement(
+                    "option"
+                );
+
+            option.value=p;
+
+            option.textContent=
+                `${p}°E`;
+
+            positionFilter.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   FILTER SATELLITES
+========================================================= */
+
+function filteredSatellites(){
+
+    const q=
+        search.value
+            .trim()
+            .toLowerCase();
+
+    return SATELLITES.filter(
+        s=>{
+
+            if(
+                statusFilter.value!=="all" &&
+                s.status!==statusFilter.value
+            ){
+                return false;
+            }
+
+
+            if(
+                positionFilter.value!=="all" &&
+                Number(positionFilter.value)!==s.position
+            ){
+                return false;
+            }
+
+
+            if(
+                bandFilter.value!=="all" &&
+                !s.bands.includes(
+                    bandFilter.value
+                )
+            ){
+                return false;
+            }
+
+
+            if(
+                activeQuickFilter==="iran" &&
+                !s.iran
+            ){
+                return false;
+            }
+
+
+            if(
+                activeQuickFilter==="ku" &&
+                !s.bands.includes("Ku")
+            ){
+                return false;
+            }
+
+
+            if(
+                activeQuickFilter==="c" &&
+                !s.bands.includes("C")
+            ){
+                return false;
+            }
+
+
+            if(
+                activeQuickFilter==="fta"
+            ){
+
+                const hasFTA=
+                    s.beams.some(
+                        b=>
+                            b.transponders.some(
+                                tp=>
+                                    tp.encryption==="FTA"
+                            )
+                    );
+
+                if(!hasFTA)
+                    return false;
+            }
+
+
+            const text=[
+                s.name,
+                ...s.aliases,
+                s.position,
+                ...s.bands,
+                ...s.beams.map(
+                    b=>b.name
+                )
+            ]
+            .join(" ")
+            .toLowerCase();
+
+
+            return text.includes(q);
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   RENDER SATELLITE LIST
+========================================================= */
+
+function renderSatelliteList(){
+
+    const list=
+        filteredSatellites();
+
+    satList.innerHTML="";
+
+    document.getElementById(
+        "satCount"
+    ).textContent=
+        list.length;
+
+
+    list.forEach(
+        sat=>{
+
+            const div=
+                document.createElement(
+                    "div"
+                );
+
+            div.className=
+                "sat-item";
+
+
+            if(
+                selectedSatellite &&
+                selectedSatellite.id===sat.id
+            ){
+
+                div.classList.add(
+                    "active"
+                );
+
+            }
+
+
+            const tpCount=
+                sat.beams.reduce(
+                    (sum,b)=>
+                        sum+b.transponders.length,
+                    0
+                );
+
+
+            div.innerHTML=`
+
+                <div class="sat-top">
+
+                    <div class="sat-name">
+                        ${sat.name}
+                    </div>
+
+                    <div class="orbit">
+                        ${sat.position}° ${sat.direction}
+                    </div>
+
+                </div>
+
+
+                <div class="sat-sub">
+                    ${sat.aliases.join(" • ")}
+                </div>
+
+
+                <div class="sat-meta">
+
+                    <span class="tag">
+                        ${sat.status}
+                    </span>
+
+                    <span class="tag">
+                        ${sat.bands.join(" / ")}
+                    </span>
+
+                    <span class="tag">
+                        ${tpCount} TP
+                    </span>
+
+                    ${
+                        sat.iran
+                        ?
+                        `<span class="tag green">
+                            🇮🇷 ایران
+                        </span>`
+                        :
+                        ""
+                    }
+
+                </div>
+
+            `;
+
+
+            div.onclick=()=>
+                selectSatellite(
+                    sat.id
+                );
+
+
+            satList.appendChild(div);
+
+        }
+    );
+
+
+    if(
+        !selectedSatellite &&
+        list.length
+    ){
+
+        selectSatellite(
+            list[0].id
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   SELECT SATELLITE
+========================================================= */
+
+function selectSatellite(id){
+
+    selectedSatellite=
+        SATELLITES.find(
+            s=>s.id===id
+        );
+
+
+    selectedBeam=
+        selectedSatellite.beams[0];
+
+
+    activeTPFilter="all";
+
+
+    document
+        .querySelectorAll(
+            "[data-tp-filter]"
+        )
+        .forEach(
+            b=>
+                b.classList.toggle(
+                    "active",
+                    b.dataset.tpFilter==="all"
+                )
+        );
+
+
+    renderSatelliteList();
+
+    renderDetails();
+
+}
+
+
+/* =========================================================
+   DETAILS
+========================================================= */
+
+function renderDetails(){
+
+    if(!selectedSatellite)
+        return;
+
+
+    document.getElementById(
+        "detailsName"
+    ).textContent=
+        selectedSatellite.name;
+
+
+    document.getElementById(
+        "detailsEn"
+    ).textContent=
+        selectedSatellite.aliases.join(
+            " / "
+        );
+
+
+    const tpCount=
+        selectedSatellite.beams.reduce(
+            (sum,b)=>
+                sum+b.transponders.length,
+            0
+        );
+
+
+    const channelCount=
+        selectedSatellite.beams.reduce(
+            (sum,b)=>
+                sum+
+                b.transponders.reduce(
+                    (a,tp)=>
+                        a+tp.channels.length,
+                    0
+                ),
+            0
+        );
+
+
+    document.getElementById(
+        "detailsGrid"
+    ).innerHTML=`
+
+        <div class="detail-box">
+
+            <small>
+                موقعیت مداری
+            </small>
+
+            <strong>
+                ${selectedSatellite.position}°
+                ${selectedSatellite.direction}
+            </strong>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <small>
+                وضعیت
+            </small>
+
+            <strong>
+                ${selectedSatellite.status}
+            </strong>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <small>
+                Band
+            </small>
+
+            <strong>
+                ${selectedSatellite.bands.join(" / ")}
+            </strong>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <small>
+                Transponder
+            </small>
+
+            <strong>
+                ${tpCount}
+            </strong>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <small>
+                Channels
+            </small>
+
+            <strong>
+                ${channelCount}
+            </strong>
+
+        </div>
+
+    `;
+
+
+    renderBeams();
+
+    renderTPTable();
+
+}
+
+
+/* =========================================================
+   BEAMS
+========================================================= */
+
+function renderBeams(){
+
+    const box=
+        document.getElementById(
+            "beamButtons"
+        );
+
+    box.innerHTML="";
+
+
+    selectedSatellite.beams.forEach(
+        beam=>{
+
+            const button=
+                document.createElement(
+                    "button"
+                );
+
+            button.className=
+                "beam-button";
+
+
+            if(
+                beam===selectedBeam
+            ){
+
+                button.classList.add(
+                    "active"
+                );
+
+            }
+
+
+            button.textContent=
+                `${beam.name} • ${beam.band}`;
+
+
+            button.onclick=()=>{
+
+                selectedBeam=beam;
+
+                renderBeams();
+
+                renderTPTable();
+
+            };
+
+
+            box.appendChild(button);
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   FILTER TP
+========================================================= */
+
+function filteredTPs(){
+
+    if(!selectedBeam)
+        return [];
+
+
+    let list=
+        selectedBeam.transponders;
+
+
+    if(activeTPFilter==="fta"){
+
+        list=
+            list.filter(
+                tp=>
+                    tp.encryption==="FTA"
+            );
+
+    }
+
+
+    if(activeTPFilter==="encrypted"){
+
+        list=
+            list.filter(
+                tp=>
+                    tp.encryption!=="FTA"
+            );
+
+    }
+
+
+    if(
+        activeTPFilter==="H" ||
+        activeTPFilter==="V"
+    ){
+
+        list=
+            list.filter(
+                tp=>
+                    tp.p===activeTPFilter
+            );
+
+    }
+
+
+    const q=
+        search.value
+            .trim()
+            .toLowerCase();
+
+
+    if(q){
+
+        list=
+            list.filter(
+                tp=>{
+
+                    const text=[
+                        tp.f,
+                        tp.p,
+                        tp.sr,
+                        tp.fec,
+                        tp.mod,
+                        tp.system,
+                        tp.encryption,
+                        ...tp.channels
+                    ]
+                    .join(" ")
+                    .toLowerCase();
+
+                    return text.includes(q);
+
+                }
+            );
+
+    }
+
+
+    return list;
+
+}
+
+
+/* =========================================================
+   TP TABLE
+========================================================= */
+
+function renderTPTable(){
+
+    if(!selectedBeam)
+        return;
+
+
+    const list=
+        filteredTPs();
+
+
+    document.getElementById(
+        "tpTitle"
+    ).textContent=
+        `${selectedBeam.name} — ${selectedBeam.band}`;
+
+
+    document.getElementById(
+        "tpCount"
+    ).textContent=
+        `${list.length} Transponder`;
+
+
+    tpTable.innerHTML="";
+
+
+    list.forEach(
+        (tp,index)=>{
+
+            const tr=
+                document.createElement(
+                    "tr"
+                );
+
+
+            const channelText=
+                tp.channels.length
+                ?
+                tp.channels.join(
+                    " • "
+                )
+                :
+                "—";
+
+
+            tr.innerHTML=`
+
+                <td>
+                    ${String(
+                        index+1
+                    ).padStart(2,"0")}
+                </td>
+
+
+                <td class="freq">
+                    ${tp.f} MHz
+                </td>
+
+
+                <td>
+                    <span
+                        class="pol ${tp.p}">
+                        ${tp.p}
+                    </span>
+                </td>
+
+
+                <td>
+                    ${tp.sr}
+                </td>
+
+
+                <td>
+                    ${tp.fec}
+                </td>
+
+
+                <td class="mod">
+                    ${tp.mod}
+                </td>
+
+
+                <td>
+                    ${tp.system}
+                </td>
+
+
+                <td>
+                    ${selectedBeam.name}
+                </td>
+
+
+                <td
+                    class="channels"
+                    title="${channelText}">
+                    ${channelText}
+                </td>
+
+
+                <td>
+
+                    ${
+                        tp.encryption==="FTA"
+                        ?
+                        `<span class="fta">
+                            FTA
+                        </span>`
+                        :
+                        `<span class="crypt">
+                            ${tp.encryption}
+                        </span>`
+                    }
+
+                </td>
+
+            `;
+
+
+            tpTable.appendChild(tr);
+
+        }
+    );
+
+
+    empty.style.display=
+        list.length
+        ?
+        "none"
+        :
+        "block";
+
+}
+
+
+/* =========================================================
+   EVENTS
+========================================================= */
+
+search.addEventListener(
+    "input",
+    ()=>{
+
+        renderSatelliteList();
+
+        if(selectedSatellite)
+            renderTPTable();
+
+    }
+);
+
+
+positionFilter.addEventListener(
+    "change",
+    ()=>{
+        renderSatelliteList();
+    }
+);
+
+
+bandFilter.addEventListener(
+    "change",
+    ()=>{
+        renderSatelliteList();
+    }
+);
+
+
+statusFilter.addEventListener(
+    "change",
+    ()=>{
+        renderSatelliteList();
+    }
+);
+
+
+/* QUICK FILTER */
+
+document
+    .querySelectorAll(
+        "[data-filter]"
+    )
+    .forEach(
+        button=>{
+
+            button.onclick=()=>{
+
+                document
+                    .querySelectorAll(
+                        "[data-filter]"
+                    )
+                    .forEach(
+                        b=>
+                            b.classList.remove(
+                                "active"
+                            )
+                    );
+
+
+                button.classList.add(
+                    "active"
+                );
+
+
+                activeQuickFilter=
+                    button.dataset.filter;
+
+
+                renderSatelliteList();
+
+            };
+
+        }
+    );
+
+
+/* TP FILTER */
+
+document
+    .querySelectorAll(
+        "[data-tp-filter]"
+    )
+    .forEach(
+        button=>{
+
+            button.onclick=()=>{
+
+                document
+                    .querySelectorAll(
+                        "[data-tp-filter]"
+                    )
+                    .forEach(
+                        b=>
+                            b.classList.remove(
+                                "active"
+                            )
+                    );
+
+
+                button.classList.add(
+                    "active"
+                );
+
+
+                activeTPFilter=
+                    button.dataset.tpFilter;
+
+
+                renderTPTable();
+
+            };
+
+        }
+    );
+
+
+/* =========================================================
+   START
+========================================================= */
+
+buildPositionFilter();
+
+renderStats();
+
+renderSatelliteList();
+
 </script>
+
 </body>
-</html>
+  </html>
