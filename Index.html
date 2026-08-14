@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORBITAL — Satellite Directory</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#070b12;--p:#0d1420;--p2:#111b29;--l:#1d2d42;--b:#168cff;--w:#f4f8fc;--m:#7f91a6;--g:#32d583;--r:#ff6174}
+body{margin:0;background:var(--bg);color:var(--w);font:14px Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.header{position:sticky;top:0;z-index:5;background:#070b12ee;border-bottom:1px solid var(--l)}
+.nav{max-width:1250px;height:68px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:28px}.logo{font-size:21px;font-weight:800;letter-spacing:2px}.logo span{color:var(--b)}
+.nav a{color:var(--m);text-decoration:none}.navlinks{display:flex;gap:20px;font-size:13px}.status{margin-left:auto;color:var(--m);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:6px}
+.hero,.wrap{max-width:1250px;margin:auto;padding-left:20px;padding-right:20px}.hero{padding-top:65px;padding-bottom:32px}.eyebrow{color:#65b7ff;font-size:11px;letter-spacing:2.5px;font-weight:bold}.hero h1{font-size:clamp(36px,6vw,68px);line-height:.98;margin:13px 0;letter-spacing:-2px}.hero h1 span{color:var(--b)}.hero p{max-width:680px;color:var(--m);line-height:1.8}
+.search{max-width:760px;margin-top:25px;background:var(--p);border:1px solid var(--l);padding:7px;border-radius:9px;display:flex}.search input{flex:1;background:none;border:0;outline:0;color:#fff;padding:12px}.search button{border:0;border-radius:6px;background:var(--b);color:#fff;padding:0 20px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 22px}.stat,.panel,.sat{background:var(--p);border:1px solid var(--l);border-radius:9px}.stat{padding:16px}.stat b{display:block;font-size:24px}.stat small{color:var(--m)}
+.grid{display:grid;grid-template-columns:270px 1fr;gap:14px;align-items:start}.panel{overflow:hidden}.panelhead{padding:14px 15px;border-bottom:1px solid var(--l);display:flex;justify-content:space-between}.panelhead small{color:var(--m)}
+.positions{max-height:600px;overflow:auto}.pos{padding:10px 14px;border-bottom:1px solid #142131;color:#b9c6d4;display:flex;justify-content:space-between}.pos:hover{background:#101a28;color:#fff}.pos.active{background:#0b2340;border-left:3px solid var(--b);padding-left:11px}.deg{font-family:monospace}.count{color:var(--m);font-size:11px}
+.selected{padding:18px}.selected h2{margin:6px 0;font-size:26px}.muted{color:var(--m)}
+.satlist{display:grid;gap:10px;margin-top:12px}.sat{overflow:hidden}.satmain{padding:16px;display:flex;justify-content:space-between;gap:15px}.satname{font-size:18px;font-weight:bold}.satmeta{color:var(--m);font-size:12px;margin-top:6px}.open{background:none;color:#d9ebff;border:1px solid #29415c;border-radius:6px;padding:8px 11px}.open:hover{border-color:var(--b)}
+.detail{display:none;border-top:1px solid var(--l);padding:14px}.detail.show{display:block}.tags,.beams{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}.tag,.beam{background:#101c2b;border:1px solid #20364d;color:#a9c9e7;padding:5px 8px;border-radius:5px;font-size:11px}.beam{font-size:12px;cursor:pointer}.beam.active{background:var(--b);color:#fff;border-color:var(--b)}
+.tablewrap{overflow:auto;border:1px solid var(--l);border-radius:6px}table{width:100%;border-collapse:collapse;min-width:780px}th{background:#111d2c;color:#9fb1c5;text-align:left;font-size:11px;padding:9px}td{padding:9px;border-top:1px solid #172538;font-size:12px}tr:hover td{background:#0e1926}.fta{color:var(--g)}.enc{color:var(--r)}
+.empty{text-align:center;padding:45px;color:var(--m)}footer{text-align:center;color:#607287;border-top:1px solid var(--l);margin-top:50px;padding:25px;font-size:11px}
+@media(max-width:800px){.navlinks{display:none}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.positions{max-height:230px}}
+</style>
+</head>
+<body>
+<header class="header"><nav class="nav"><div class="logo">ORBIT<span>AL</span></div><div class="navlinks"><a href="#directory">Directory</a><a href="#about">About</a></div><div class="status"><span class="dot"></span>DIRECTORY ONLINE</div></nav></header>
+<section class="hero"><div class="eyebrow">SATELLITE INTELLIGENCE / 2026</div><h1>Explore the <span>orbit.</span><br>Find the signal.</h1><p>A compact satellite directory for orbital positions, spacecraft and transponder information.</p><div class="search"><input id="q" placeholder="Search satellite, position, frequency, channel..."><button>SEARCH</button></div></section>
+<div class="wrap" id="directory">
+<div class="stats"><div class="stat"><b id="ns">0</b><small>Satellite records</small></div><div class="stat"><b id="np">0</b><small>Orbital positions</small></div><div class="stat"><b id="nt">0</b><small>Transponders</small></div><div class="stat"><b>Ku / C</b><small>Main reception bands</small></div></div>
+<div class="grid"><aside class="panel"><div class="panelhead"><strong>ORBITAL POSITIONS</strong><small>W → E</small></div><div id="positions" class="positions"></div></aside>
+<main><div class="panel selected"><div class="eyebrow">SELECTED ORBIT</div><h2 id="title">52°E</h2><div id="meta" class="muted"></div></div><div id="list" class="satlist"></div></main></div></div>
+<footer id="about">ORBITAL — Satellite Directory · Front-end demo</footer>
+<script>
+const data=[
+["TurkmenAlem 52E",52,"Turkmenistan","40617",[["East","Ku",[[10762,"V",27500,"2/3","QPSK","DVB-S","FTA",""],[10845,"H",30000,"3/4","8PSK","DVB-S2","FTA",""],[10887,"V",27500,"2/3","QPSK","DVB-S","FTA",""]]],["West","Ku",[[11221,"V",27490,"3/4","QPSK","DVB-S","FTA",""],[11420,"V",27490,"3/4","QPSK","DVB-S","FTA",""],[11881,"V",27490,"3/4","QPSK","DVB-S","FTA",""],[12595,"V",27490,"3/4","QPSK","DVB-S","FTA",""]]]]],
+["Al Yah 1",52.5,"Yah Satellite","37393",[["MENA","Ku",[[11666,"H",10500,"1/2","8PSK","DVB-S2","FTA",""],[11727,"V",27500,"—","8PSK","DVB-S2","FTA",""],[12092,"H",32000,"—","8PSK","DVB-S2","FTA",""]]]],
+["Express-AM6",53,"RSCC","40069",[["Ku Fixed","Ku",[[10713,"V",14180,"3/4","QPSK","DVB-S2","FTA","Perviy kanal / Match! / NTV"],[10717,"H",22895,"3/4","8PSK","DVB-S2","FTA",""],[10841,"V",15284,"3/4","QPSK","DVB-S2","FTA",""],[10933,"V",7000,"1/2","QPSK","DVB-S","FTA","Comedy Radio"],[11456,"H",3462,"3/4","QPSK","DVB-S2","FTA","NTV Mir TV"],[12594,"V",27500,"2/3","QPSK","DVB-S","FTA","Rudaw TV / Rojhelat TV"]]]]],
+["Türksat 42E",42,"Türksat","",[["West","Ku",[[11096,"H",30000,"5/6","8PSK","DVB-S2","FTA",""],[11853,"H",25000,"2/3","8PSK","DVB-S2","FTA",""]]]]],
+["BADR 26E",26,"Arabsat","",[["Middle East","Ku",[[11919,"H",27500,"3/4","8PSK","DVB-S2","FTA",""],[12092,"V",27500,"5/6","8PSK","DVB-S2","FTA",""]]]]],
+["Eutelsat 7E",7,"Eutelsat","",[["Middle East","Ku",[[10762,"H",30000,"2/3","8PSK","DVB-S2","FTA",""],[11262,"H",30000,"2/3","8PSK","DVB-S2","FTA",""]]]]],
+["Hot Bird 13E",13,"Eutelsat","",[["Europe","Ku",[[10775,"H",27500,"2/3","8PSK","DVB-S2","FTA",""],[10971,"H",29700,"2/3","8PSK","DVB-S2","FTA",""],[11034,"V",27500,"3/4","8PSK","DVB-S2","Encrypted",""]]]]],
+["Astra 19.2E",19.2,"SES","",[["Europe","Ku",[[10744,"H",22000,"5/6","QPSK","DVB-S","FTA",""],[10788,"V",22000,"5/6","QPSK","DVB-S","FTA",""]]]]],
+["AMOS 4W",-4,"Spacecom","",[["Europe / Middle East","Ku",[[11140,"H",30000,"3/4","8PSK","DVB-S2","FTA",""],[11175,"H",30000,"3/4","8PSK","DVB-S2","Encrypted",""]]]]],
+["Intelsat 901 27.5W",-27.5,"Intelsat","",[["Europe","Ku",[[11096,"H",30000,"3/4","8PSK","DVB-S2","FTA",""]]]]],
+["Hispasat 30W",-30,"Hispasat","",[["Europe","Ku",[[10890,"H",27500,"3/4","8PSK","DVB-S2","FTA",""],[11010,"V",30000,"3/4","8PSK","DVB-S2","FTA",""]]]]]
+];
+let selected=52,open=-1,bi=0;
+const deg=x=>x<0?Math.abs(x)+"°W":x+"°E", positions=[...new Set(data.map(x=>x[1]))].sort((a,b)=>a-b);
+document.getElementById("ns").textContent=data.length;document.getElementById("np").textContent=positions.length;document.getElementById("nt").textContent=data.reduce((n,s)=>n+s[4].reduce((m,b)=>m+b[2].length,0),0);
+function render(){
+let q=document.getElementById("q").value.toLowerCase();
+document.getElementById("positions").innerHTML=positions.map(p=>`<div class="pos ${p===selected?"active":""}" data-p="${p}"><span class="deg">${deg(p)}</span><span class="count">${data.filter(s=>s[1]===p).length}</span></div>`).join("");
+document.querySelectorAll(".pos").forEach(x=>x.onclick=()=>{selected=+x.dataset.p;open=-1;render()});
+let list=data.filter(s=>s[1]===selected&&(!q||(s[0]+" "+s[2]+" "+s[1]+" "+s[3]+" "+JSON.stringify(s[4])).toLowerCase().includes(q)));
+document.getElementById("title").textContent=deg(selected);document.getElementById("meta").textContent=list.length+" satellite record"+(list.length!==1?"s":"")+" at this position";
+document.getElementById("list").innerHTML=list.length?list.map((s,i)=>`<article class="sat"><div class="satmain"><div><div class="satname">${s[0]}</div><div class="satmeta">${s[2]} ${s[3]?"• NORAD "+s[3]:""}</div></div><button class="open" data-i="${data.indexOf(s)}">${open===data.indexOf(s)?"CLOSE":"VIEW DATA"}</button></div><div id="d${data.indexOf(s)}" class="detail ${open===data.indexOf(s)?"show":""}"></div></article>`).join(""):`<div class="panel empty">No matching satellites.</div>`;
+document.querySelectorAll(".open").forEach(b=>b.onclick=()=>{open=+b.dataset.i;bi=0;render()});if(open>=0)detail(data[open]);
+}
+function detail(s){let d=document.getElementById("d"+open),b=s[4][bi];if(!d)return;d.innerHTML=`<div class="tags"><span class="tag">${deg(s[1])}</span><span class="tag">${s[2]}</span><span class="tag">KU BAND</span>${s[3]?`<span class="tag">NORAD ${s[3]}</span>`:""}</div><div class="beams">${s[4].map((x,i)=>`<button class="beam ${i===bi?"active":""}" data-b="${i}">${x[0]} · ${x[1]}</button>`).join("")}</div><div class="tablewrap"><table><tr><th>#</th><th>FREQUENCY</th><th>POL</th><th>SR</th><th>FEC</th><th>MOD</th><th>SYSTEM</th><th>ACCESS</th><th>CHANNEL / NOTE</th></tr>${b[2].map((x,i)=>`<tr><td>${i+1}</td><td>${x[0]} MHz</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td><td class="${x[6]==="FTA"?"fta":"enc"}">${x[6]}</td><td>${x[7]||"—"}</td></tr>`).join("")}</table></div>`;d.querySelectorAll(".beam").forEach(x=>x.onclick=()=>{bi=+x.dataset.b;render()})}
+document.getElementById("q").oninput=render;render();
+</script>
+</body>
+</html>
